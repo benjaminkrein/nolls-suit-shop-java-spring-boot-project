@@ -81,6 +81,28 @@ ___
 
 _Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part._
 
+1. Added sample inventory to `bootstrap.java`: 5 parts, 5 products.
+    - Lines 42-87:
+    ```java
+        //Task E: Add sample inventory for five suit parts      
+        OutsourcedPart jackets = new OutsourcedPart(); //create an object from the OutsourcedPart class
+        jackets.setName("Jackets"); //set the values
+        jackets.setInv(28);
+        jackets.setPrice(399.99);
+        outsourcedPartRepository.save(jackets); //save to repository
+        // (additional parts continued in bootstrap.java)
+       
+        //Task E: Add sample inventory for five suit products
+        Product businessSuit = new Product("Business Suits", 1799.99, 30); //create an object from the Product class
+        productRepository.save(businessSuit); //save to repository
+        // (additional products continued in bootstrap.java)
+    ```
+2. Added condition statement for sample inventory to only added when both the part and product lists are empty.
+   - Line 41:
+   ```java
+      if(outsourcedPartRepository.count() == 0 && productRepository.count() == 0) {
+    ```
+
 ### Task F.  
 ___
 #### Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters: 

@@ -38,40 +38,80 @@ public class BootStrapData implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+        if(outsourcedPartRepository.count() == 0 && productRepository.count() == 0) {
+            //Task E: Add sample inventory for five suit parts
+            OutsourcedPart jackets = new OutsourcedPart(); //create an object from the OutsourcedPart class
+            jackets.setName("Jackets"); //set the values
+            jackets.setInv(28);
+            jackets.setPrice(399.99);
+            outsourcedPartRepository.save(jackets); //save to repository
 
-       /*
-        OutsourcedPart o= new OutsourcedPart();
-        o.setCompanyName("Western Governors University");
-        o.setName("out test");
-        o.setInv(5);
-        o.setPrice(20.0);
-        o.setId(100L);
-        outsourcedPartRepository.save(o);
-        OutsourcedPart thePart=null;
-        List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
-        for(OutsourcedPart part:outsourcedParts){
-            if(part.getName().equals("out test"))thePart=part;
+            OutsourcedPart pants = new OutsourcedPart(); //create an object from the OutsourcedPart class
+            pants.setName("Pants"); //set the values
+            pants.setInv(29);
+            pants.setPrice(199.99);
+            outsourcedPartRepository.save(pants); //save to repository
+
+            OutsourcedPart shirts = new OutsourcedPart(); //create an object from the OutsourcedPart class
+            shirts.setName("Shirts"); //set the values
+            shirts.setInv(30);
+            shirts.setPrice(99.99);
+            outsourcedPartRepository.save(shirts); //save to repository
+
+            OutsourcedPart neckwear = new OutsourcedPart(); //create an object from the OutsourcedPart class
+            neckwear.setName("Neckwear"); //set the values
+            neckwear.setInv(50);
+            neckwear.setPrice(69.99);
+            outsourcedPartRepository.save(neckwear); //save to repository
+
+            OutsourcedPart vests = new OutsourcedPart(); //create an object from the OutsourcedPart class
+            vests.setName("Vests"); //set the values
+            vests.setInv(27);
+            vests.setPrice(249.99);
+            outsourcedPartRepository.save(vests); //save to repository
+
+            //Task E: Add sample inventory for five suit products
+            Product businessSuit = new Product("Business Suits", 1799.99, 30); //create an object from the Product class
+            productRepository.save(businessSuit); //save to repository
+
+            Product casualSuit = new Product("Casual Suits", 1599.99, 20); //create an object from the Product class
+            productRepository.save(casualSuit); //save to repository
+
+            Product formalSuit = new Product("Formal Suits", 1999.99, 10); //create an object from the Product class
+            productRepository.save(formalSuit); //save to repository
+
+            Product vacationSuit = new Product("Vacation Suits", 1499.99, 15); //create an object from the Product class
+            productRepository.save(vacationSuit); //save to repository
+
+            Product weddingSuit = new Product("Wedding Suits", 1899.99, 18); //create an object from the Product class
+            productRepository.save(weddingSuit); //save to repository
+
+            List<OutsourcedPart> outsourcedParts = (List<OutsourcedPart>) outsourcedPartRepository.findAll();
+            for (OutsourcedPart part : outsourcedParts) {
+                System.out.println(part.getName() + " " + part.getCompanyName());
+            }
+           /*
+            OutsourcedPart o= new OutsourcedPart();
+            o.setCompanyName("Western Governors University");
+            o.setName("out test");
+            o.setInv(5);
+            o.setPrice(20.0);
+            o.setId(100L);
+            outsourcedPartRepository.save(o);
+            OutsourcedPart thePart=null;
+            List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
+            for(OutsourcedPart part:outsourcedParts){
+                if(part.getName().equals("out test"))thePart=part;
+            }
+
+            System.out.println(thePart.getCompanyName());
+            */
         }
-
-        System.out.println(thePart.getCompanyName());
-        */
-        List<OutsourcedPart> outsourcedParts=(List<OutsourcedPart>) outsourcedPartRepository.findAll();
-        for(OutsourcedPart part:outsourcedParts){
-            System.out.println(part.getName()+" "+part.getCompanyName());
-        }
-
-        /*
-        Product bicycle= new Product("bicycle",100.0,15);
-        Product unicycle= new Product("unicycle",100.0,15);
-        productRepository.save(bicycle);
-        productRepository.save(unicycle);
-        */
-
+        //log to console
         System.out.println("Started in Bootstrap");
-        System.out.println("Number of Products"+productRepository.count());
+        System.out.println("Number of Products: " + productRepository.count());
         System.out.println(productRepository.findAll());
-        System.out.println("Number of Parts"+partRepository.count());
+        System.out.println("Number of Parts: " + partRepository.count());
         System.out.println(partRepository.findAll());
-
     }
 }
