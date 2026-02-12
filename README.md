@@ -111,6 +111,48 @@ ___
 - The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
 - Display a message that indicates the success or failure of a purchase.
 
+1. Added a "Buy Now" button to the product list in `mainscreen.html` which calls the buyproduct method. [mainscreen.html](src/main/resources/templates/mainscreen.html)  
+   - Line 85:
+   ```java
+      <a th:href="@{/buyproduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3">Buy Now</a>
+   ```
+2. Added `buyproduct` method to `AddProductController` to return message that indicates success or failure and decrements inventory by one for successful purchases. [AddProductController.java](src/main/java/com/example/demo/controllers/AddProductController.java)
+   - Lines 177-206:
+    ```java
+    @GetMapping("/buyproduct")
+    public String buyProduct(@RequestParam("productID") int theId, Model theModel) {
+        //initialize the buyproduct bean through spring context
+        ProductService productService = context.getBean(ProductServiceImpl.class);
+
+        //create product object called product
+        Product product = productService.findById(theId);
+
+        //create variable to store the value of inventory
+        int inv = product.getInv();
+
+        //check to see if inv value is 0
+        if (inv == 0) {
+            //return failure page
+            return "failurebuyproduct";
+        }
+        else {
+            // reduce inv value by 1
+            inv = (product.getInv() - 1);
+
+            //set new value of product inventory
+            product.setInv(inv);
+
+            //save product with new inventory value
+            productService.save(product);
+        }
+
+        //return confirmation page
+        return "confirmationbuyproduct";
+    }
+    ```
+3. Added `confirmationbuyproduct.html` to display a success message. [confirmationbuyproduct.html](src/main/resources/templates/confirmationbuyproduct.html)
+4. Added `failurebuyproduct.html` to display a failure message. [failurebuyproduct.html](src/main/resources/templates/failurebuyproduct.html)
+
 ### Task G.  
 ___
 #### Modify the parts to track maximum and minimum inventory by doing the following:
