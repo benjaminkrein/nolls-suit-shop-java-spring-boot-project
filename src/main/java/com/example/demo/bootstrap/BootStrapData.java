@@ -44,30 +44,40 @@ public class BootStrapData implements CommandLineRunner {
             jackets.setName("Jackets"); //set the values
             jackets.setInv(28);
             jackets.setPrice(399.99);
+            jackets.setMinInv(1);
+            jackets.setMaxInv(50);
             outsourcedPartRepository.save(jackets); //save to repository
 
             OutsourcedPart pants = new OutsourcedPart(); //create an object from the OutsourcedPart class
             pants.setName("Pants"); //set the values
             pants.setInv(29);
             pants.setPrice(199.99);
+            pants.setMinInv(1);
+            pants.setMaxInv(50);
             outsourcedPartRepository.save(pants); //save to repository
 
             OutsourcedPart shirts = new OutsourcedPart(); //create an object from the OutsourcedPart class
             shirts.setName("Shirts"); //set the values
             shirts.setInv(30);
             shirts.setPrice(99.99);
+            shirts.setMinInv(1);
+            shirts.setMaxInv(50);
             outsourcedPartRepository.save(shirts); //save to repository
 
             OutsourcedPart neckwear = new OutsourcedPart(); //create an object from the OutsourcedPart class
             neckwear.setName("Neckwear"); //set the values
-            neckwear.setInv(50);
+            neckwear.setInv(49);
             neckwear.setPrice(69.99);
+            neckwear.setMinInv(1);
+            neckwear.setMaxInv(50);
             outsourcedPartRepository.save(neckwear); //save to repository
 
             OutsourcedPart vests = new OutsourcedPart(); //create an object from the OutsourcedPart class
             vests.setName("Vests"); //set the values
             vests.setInv(27);
             vests.setPrice(249.99);
+            vests.setMinInv(1);
+            vests.setMaxInv(50);
             outsourcedPartRepository.save(vests); //save to repository
 
             //Task E: Add sample inventory for five suit products

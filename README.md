@@ -163,6 +163,101 @@ ___
 - Rename the file the persistent storage is saved to.
 - Modify the code to enforce that the inventory is between or at the minimum and maximum value.
 
+1. Added max and min inventory fields to part entity. [Part.java](src/main/java/com/example/demo/domain/Part.java)
+   - Lines 33-36: 
+   ```java
+     @Min(value = 0, message = "Minimum inventory value must be positive")
+     int minInv;
+     @Min(value = 0, message = "Maximum inventory value must be positive")
+     int maxInv;
+   ```
+2. Added getter and setter methods for max and min inventory. [Part.java](src/main/java/com/example/demo/domain/Part.java)
+   - Lines 99-105:
+   ```java 
+     public int getMinInv() { return minInv; }
+
+     public void setMinInv(int minInv) { this.minInv = minInv; }
+
+     public int getMaxInv() { return maxInv; }
+
+     public void setMaxInv(int maxInv) { this.maxInv = maxInv; }
+   ```
+3. Added fields for max and min inventory on mainscreen page. [mainscreen.html](src/main/resources/templates/mainscreen.html)
+   - Lines 38-39:
+   ```java
+      <th>Minimum Inventory</th>
+      <th>Maximum Inventory</th>
+   ```
+   Lines 48-49: 
+    ```java
+      <td th:text="${tempPart.minInv}">1</td>
+      <td th:text="${tempPart.maxInv}">1</td>
+    ```
+4. Modified the sample inventory to include the maximum and minimum fields. [BootStrapData.java](src/main/java/com/example/demo/bootstrap/BootStrapData.java)
+   - Lines 47-48, 55-56, 63-64, 71-72,79-80:
+   ```java
+      jackets.setMinInv(1);
+      jackets.setMaxInv(50);
+   
+      //continued in BootStrapData.java
+   ```
+5. Added additional text inputs to [OutsourcedPartForm.html](src/main/resources/templates/OutsourcedPartForm.html) and [InhousePartForm.html](src/main/resources/templates/InhousePartForm.html) so the user can set the maximum and minimum values. 
+   - Lines 27-38 `OutsourcedPartForm`:
+   ```java
+        <p>Part Minimum Inventory <input type="text" th:field="*{minInv}" placeholder="Minimum Inventory" class="form-control mb-4 col-4"/></p>
+        <p th:if="${#fields.hasErrors('minInv')}" th:errors="*{minInv}">Inventory Error</p>
+   
+        <p>Part Maximum Inventory <input type="text" th:field="*{maxInv}" placeholder="Maximum Inventory" class="form-control mb-4 col-4"/></p>
+        <p th:if="${#fields.hasErrors('maxInv')}" th:errors="*{maxInv}">Inventory Error</p>
+   
+        <div th:if="${#fields.hasAnyErrors()}">
+            <ul>
+                <li th:each="err: ${#fields.allErrors()}"th:text="${err}">
+                </li>
+            </ul>
+        </div>
+   ```
+   
+6. Added labels for input fields in [OutsourcedPartForm.html](src/main/resources/templates/OutsourcedPartForm.html) and [InhousePartForm.html](src/main/resources/templates/InhousePartForm.html).
+   ```java
+      <p>Part Name <input type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/></p>
+   ```
+   
+7. Renamed the file the persistent storage is saved to. [application.properties](src/main/resources/application.properties)
+   - Line 6: 
+   ```java
+      spring.datasource.url=jdbc:h2:file:~/KreinDatabase_17
+   ```
+   
+8. Added [InventoryValidator.java](src/main/java/com/example/demo/validators/InventoryValidator.java) to enforce that inventory is between or at the minimum and maximum value.
+   - Lines 28-41:
+   ```java
+      @Override
+      public boolean isValid(Part part, ConstraintValidatorContext constraintValidatorContext) {
+        //create code to make sure that inventory is between min and max value
+        if (part.getInv() > part.getMaxInv()) {
+            //display error message when inv is greater than the max inv
+            constraintValidatorContext.buildConstraintViolationWithTemplate("Solution: Fix your inventory, it is greater than the max inventory.").addConstraintViolation();
+            return false;
+        }
+        else if (part.getInv() < part.getMinInv()) {
+            //display error message when inv is less than the min inv
+            constraintValidatorContext.buildConstraintViolationWithTemplate("Solution: Fix your inventory, it is less than the min inventory.").addConstraintViolation();
+            return false;
+        }
+        return true;
+   ```
+   
+9. Added [ValidInventoryParts.java](src/main/java/com/example/demo/validators/ValidInventoryParts.java) to return "Inventory Error" when necessary.
+   - Lines 19-23: 
+   ```java
+      public @interface ValidInventoryParts {
+         String message() default "Inventory Error.";
+         Class<?> [] groups() default {};
+         Class<? extends Payload> [] payload() default {};
+      }
+   ```
+
 ### Task H.  
 ___
 #### Add validation for between or at the maximum and minimum fields. The validation must include the following:
