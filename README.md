@@ -266,6 +266,29 @@ ___
 - Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
 - Display error messages when adding and updating parts if the inventory is greater than the maximum.
 
+1. Updated error message for adding and updating parts if the inventory is less than the minimum. [InventoryValidator.java](src/main/java/com/example/demo/validators/InventoryValidator.java)
+   - Line 38:
+   ```java
+      constraintValidatorContext.buildConstraintViolationWithTemplate("Warning: Part inventory cannot be lower than the minimum inventory requirement.").addConstraintViolation();
+   ```
+2. Updated to display an error message for low inventory warning when updating products lowers part inventory below the minimum. [EnufPartsValidator.java](src/main/java/com/example/demo/validators/EnufPartsValidator.java)
+   - Line 36: 
+   ```java
+      if (p.getInv()<=(product.getInv()-myProduct.getInv()))return false;
+   ```
+3. Updated error message string. [ValidEnufParts.java](src/main/java/com/example/demo/validators/ValidEnufParts.java)
+   - Line 20: 
+   ```java
+      String message() default "Warning: Low Inventory. Associated parts inventory cannot be lower than required minimum.";
+   ```
+4. Updated error message for adding and updating parts if the inventory is greater than the maximum. [InventoryValidator.java](src/main/java/com/example/demo/validators/InventoryValidator.java)
+   - Line 33: 
+   ```java
+      constraintValidatorContext.buildConstraintViolationWithTemplate("Warning: Part inventory cannot be greater than the maximum inventory requirement.").addConstraintViolation();
+   ```
+5. Updated sample inventory. [BootStrapData.java](src/main/java/com/example/demo/bootstrap/BootStrapData.java)
+6. Added name fields and link to mainscreen. [productForm.html](src/main/resources/templates/productForm.html)
+7. Redirect error message in save product screen after two seconds. [saveproductscreen.html](src/main/resources/templates/saveproductscreen.html)
 ### Task I.  
 ___
 #### Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.

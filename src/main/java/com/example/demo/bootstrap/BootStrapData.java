@@ -42,58 +42,58 @@ public class BootStrapData implements CommandLineRunner {
             //Task E: Add sample inventory for five suit parts
             OutsourcedPart jackets = new OutsourcedPart(); //create an object from the OutsourcedPart class
             jackets.setName("Jackets"); //set the values
-            jackets.setInv(28);
+            jackets.setInv(100);
             jackets.setPrice(399.99);
             jackets.setMinInv(1);
-            jackets.setMaxInv(50);
+            jackets.setMaxInv(100);
             outsourcedPartRepository.save(jackets); //save to repository
 
             OutsourcedPart pants = new OutsourcedPart(); //create an object from the OutsourcedPart class
             pants.setName("Pants"); //set the values
-            pants.setInv(29);
+            pants.setInv(100);
             pants.setPrice(199.99);
             pants.setMinInv(1);
-            pants.setMaxInv(50);
+            pants.setMaxInv(100);
             outsourcedPartRepository.save(pants); //save to repository
 
             OutsourcedPart shirts = new OutsourcedPart(); //create an object from the OutsourcedPart class
             shirts.setName("Shirts"); //set the values
-            shirts.setInv(30);
+            shirts.setInv(100);
             shirts.setPrice(99.99);
             shirts.setMinInv(1);
-            shirts.setMaxInv(50);
+            shirts.setMaxInv(100);
             outsourcedPartRepository.save(shirts); //save to repository
 
             OutsourcedPart neckwear = new OutsourcedPart(); //create an object from the OutsourcedPart class
             neckwear.setName("Neckwear"); //set the values
-            neckwear.setInv(49);
+            neckwear.setInv(100);
             neckwear.setPrice(69.99);
             neckwear.setMinInv(1);
-            neckwear.setMaxInv(50);
+            neckwear.setMaxInv(100);
             outsourcedPartRepository.save(neckwear); //save to repository
 
             OutsourcedPart vests = new OutsourcedPart(); //create an object from the OutsourcedPart class
             vests.setName("Vests"); //set the values
-            vests.setInv(27);
+            vests.setInv(100);
             vests.setPrice(249.99);
             vests.setMinInv(1);
-            vests.setMaxInv(50);
+            vests.setMaxInv(100);
             outsourcedPartRepository.save(vests); //save to repository
 
             //Task E: Add sample inventory for five suit products
-            Product businessSuit = new Product("Business Suits", 1799.99, 30); //create an object from the Product class
+            Product businessSuit = new Product("Business Suits", 1799.99, 20); //create an object from the Product class
             productRepository.save(businessSuit); //save to repository
 
             Product casualSuit = new Product("Casual Suits", 1599.99, 20); //create an object from the Product class
             productRepository.save(casualSuit); //save to repository
 
-            Product formalSuit = new Product("Formal Suits", 1999.99, 10); //create an object from the Product class
+            Product formalSuit = new Product("Formal Suits", 1999.99, 20); //create an object from the Product class
             productRepository.save(formalSuit); //save to repository
 
-            Product vacationSuit = new Product("Vacation Suits", 1499.99, 15); //create an object from the Product class
+            Product vacationSuit = new Product("Vacation Suits", 1499.99, 20); //create an object from the Product class
             productRepository.save(vacationSuit); //save to repository
 
-            Product weddingSuit = new Product("Wedding Suits", 1899.99, 18); //create an object from the Product class
+            Product weddingSuit = new Product("Wedding Suits", 1899.99, 20); //create an object from the Product class
             productRepository.save(weddingSuit); //save to repository
 
             List<OutsourcedPart> outsourcedParts = (List<OutsourcedPart>) outsourcedPartRepository.findAll();

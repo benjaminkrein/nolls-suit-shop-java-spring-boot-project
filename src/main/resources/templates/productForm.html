@@ -14,12 +14,12 @@
     <!-- Add hidden form field to handle update -->
     <p><input type="hidden" th:field="*{id}"/></p>
 
-    <p><input type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/></p>
+    <p>Product Name <input type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/></p>
 
-    <p><input type="text" th:field="*{price}" placeholder= "Price" class="form-control mb-4 col-4"/></p>
+    <p>Product Price <input type="text" th:field="*{price}" placeholder= "Price" class="form-control mb-4 col-4"/></p>
 
 
-    <p><input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/></p>
+    <p>Product Inventory <input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/></p>
 
     <p>
     <div th:if="${#fields.hasAnyErrors()}">
@@ -70,8 +70,10 @@
         </tr>
         </tbody>
     </table>
-
-<!--<footer><a href="http://localhost:8080/">Link-->
-<!--    to Main Screen</a></footer>-->
 </body>
+<footer>
+    <br>
+    <br>
+    <a href="http://localhost:8080/">Link to Main Screen</a>
+</footer>
 </html>
