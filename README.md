@@ -292,6 +292,29 @@ ___
 ### Task I.  
 ___
 #### Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
+1. Created two unit tests for the minimum and maximum inventory values to the PartTest class. [PartTest.java](src/test/java/com/example/demo/domain/PartTest.java)
+   - Lines 130-148:
+   ```java
+       @Test
+       void testMinInv() {
+           int minInv = 1;
+           partIn.setMinInv(minInv);
+           assertEquals(minInv, partIn.getMinInv());
+   
+           partOut.setMinInv(minInv);
+           assertEquals(minInv, partOut.getMinInv());
+       }
+   
+       @Test
+       void testMaxInv() {
+           int maxInv = 100;
+           partIn.setMaxInv(maxInv);
+           assertEquals(maxInv, partIn.getMaxInv());
+           
+           partOut.setMaxInv(maxInv);
+           assertEquals(maxInv, partOut.getMaxInv());
+       }
+   ```
 
 ### Task J.  
 ___
