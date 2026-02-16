@@ -7,7 +7,7 @@ Course: D287 Java Frameworks
 Student ID: 011923730
 
 ### Git Repository URL
-https://gitlab.com/wgu-gitlab-environment/student-repos/bkrein/d287-java-frameworks.git
+https://gitlab.com/wgu-gitlab-environment/student-repos/bkrein/d287-java-frameworks/-/tree/working_branch
 
 ### Repository Graph
 https://gitlab.com/wgu-gitlab-environment/student-repos/bkrein/d287-java-frameworks/-/network/working_branch
@@ -39,7 +39,7 @@ elements you would like or any images, colors, and styles, although it is not re
       ```html
          <h2>Suit Separates</h2>
       ```
-   - line 53: Changed h2 "products" to "Suits by Occasion"
+   - line 57: Changed h2 "products" to "Suits by Occasion"
       ```html
          <h2>Suits by Occasion</h2>
       ```
@@ -67,10 +67,8 @@ ___
          }
       ```
 3. Added `About` navigation button on [mainscreen.html](src/main/resources/templates/mainscreen.html)
-   - Lines 89-93:
+   - Lines 96-98:
       ```html
-         <br>
-         <br>
          <div style="text-align: center">
              <a th:href="@{/about}" class="btn btn-primary btn-sm mb-3">About</a>
          </div>
@@ -82,7 +80,7 @@ ___
 _Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part._
 
 1. Added sample inventory to `bootstrap.java`: 5 parts, 5 products.
-    - Lines 42-87:
+    - Lines 42-97:
     ```java
         //Task E: Add sample inventory for five suit parts      
         OutsourcedPart jackets = new OutsourcedPart(); //create an object from the OutsourcedPart class
@@ -97,7 +95,7 @@ _Note: Make sure the sample inventory is added only when both the part and produ
         productRepository.save(businessSuit); //save to repository
         // (additional products continued in bootstrap.java)
     ```
-2. Added condition statement for sample inventory to only added when both the part and product lists are empty.
+2. Added condition statement for sample inventory to only be added when both the part and product lists are empty. [BootStrapData.java](src/main/java/com/example/demo/bootstrap/BootStrapData.java)
    - Line 41:
    ```java
       if(outsourcedPartRepository.count() == 0 && productRepository.count() == 0) {
@@ -112,7 +110,7 @@ ___
 - Display a message that indicates the success or failure of a purchase.
 
 1. Added a "Buy Now" button to the product list in `mainscreen.html` which calls the buyproduct method. [mainscreen.html](src/main/resources/templates/mainscreen.html)  
-   - Line 85:
+   - Line 89:
    ```java
       <a th:href="@{/buyproduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3">Buy Now</a>
    ```
@@ -182,7 +180,7 @@ ___
 
      public void setMaxInv(int maxInv) { this.maxInv = maxInv; }
    ```
-3. Added fields for max and min inventory on mainscreen page. [mainscreen.html](src/main/resources/templates/mainscreen.html)
+3. Added fields for max and min inventory on `mainscreen` page. [mainscreen.html](src/main/resources/templates/mainscreen.html)
    - Lines 38-39:
    ```java
       <th>Minimum Inventory</th>
@@ -219,8 +217,15 @@ ___
    ```
    
 6. Added labels for input fields in [OutsourcedPartForm.html](src/main/resources/templates/OutsourcedPartForm.html) and [InhousePartForm.html](src/main/resources/templates/InhousePartForm.html).
+   Lines 17-30:
    ```java
       <p>Part Name <input type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/></p>
+      // continued in OutsourcedPartForm.html
+   ```
+   Lines 16-29: 
+   ```java
+      <p>Part Name <input type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/></p>
+      // continued in InhousePartForm.html
    ```
    
 7. Renamed the file the persistent storage is saved to. [application.properties](src/main/resources/application.properties)
@@ -287,8 +292,9 @@ ___
       constraintValidatorContext.buildConstraintViolationWithTemplate("Warning: Part inventory cannot be greater than the maximum inventory requirement.").addConstraintViolation();
    ```
 5. Updated sample inventory. [BootStrapData.java](src/main/java/com/example/demo/bootstrap/BootStrapData.java)
-6. Added name fields and link to mainscreen. [productForm.html](src/main/resources/templates/productForm.html)
+6. Added name fields and "link to mainscreen" link in productForm.html. [productForm.html](src/main/resources/templates/productForm.html)
 7. Redirect error message in save product screen after two seconds. [saveproductscreen.html](src/main/resources/templates/saveproductscreen.html)
+
 ### Task I.  
 ___
 #### Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
@@ -319,6 +325,8 @@ ___
 ### Task J.  
 ___
 #### Remove the class files for any unused validators in order to clean your code.
+1. No unused validators, no class files removed. 
+2. Updated `README.md`.
 
 ### Task K.  
 ___
