@@ -1,7 +1,3 @@
-# WESTERN GOVERNORS UNIVERSITY 
-
-## D287 – JAVA FRAMEWORKS
-
 ### Task B.
 ___
 #### **Objective:** Create a README file that includes notes describing where in the code to find the changes you made 
