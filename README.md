@@ -2,16 +2,6 @@
 
 ## D287 – JAVA FRAMEWORKS
 
-Name: Benjamin Krein    
-Course: D287 Java Frameworks    
-Student ID: 011923730
-
-### Git Repository URL
-https://gitlab.com/wgu-gitlab-environment/student-repos/bkrein/d287-java-frameworks/-/tree/working_branch
-
-### Repository Graph
-https://gitlab.com/wgu-gitlab-environment/student-repos/bkrein/d287-java-frameworks/-/network/working_branch
-
 ### Task B.
 ___
 #### **Objective:** Create a README file that includes notes describing where in the code to find the changes you made 
